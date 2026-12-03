@@ -4,11 +4,11 @@ $games = ir_game_catalog();
 $categories = ir_categories();
 $pageTitle = 'Categories';
 $currentPage = 'categories';
-$metaDescription = 'Explore iGameRecycled games by genre and play style.';
+$metaDescription = 'Find a free browser game by genre, including arcade, puzzle, racing, reaction, shooter and endless games.';
 require_once __DIR__ . '/partials/header.php';
 ?>
 <section class="container section-block">
-    <div class="section-head"><h1>Browse by Category</h1></div>
+    <div class="section-head"><div><p class="eyebrow">Find your play style</p><h1>Browse game categories</h1></div></div>
     <div class="chip-row category-links">
         <?php foreach ($categories as $category) { ?>
             <a class="chip" href="<?php echo ir_escape(ir_url('games.php?category=' . urlencode(strtolower($category)))); ?>"><?php echo ir_escape($category); ?></a>

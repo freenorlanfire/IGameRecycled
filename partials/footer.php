@@ -3,14 +3,14 @@
         <div class="container footer-grid">
             <div>
                 <h2>iGameRecycled</h2>
-                <p>Original arcade portal focused on fast-loading, browser-first mini games.</p>
+                <p>An original neon arcade universe. Pick a game, beat your best, come back for another round.</p>
             </div>
             <div>
                 <h3>Explore</h3>
                 <ul>
-                    <li><a href="<?php echo ir_escape(ir_url('games.php')); ?>">All Games</a></li>
+                    <li><a href="<?php echo ir_escape(ir_url('games.php')); ?>">Play all games</a></li>
                     <li><a href="<?php echo ir_escape(ir_url('categories.php')); ?>">Categories</a></li>
-                    <li><a href="<?php echo ir_escape(ir_url('guides.php')); ?>">Game Guides</a></li>
+                    <li><a href="<?php echo ir_escape(ir_url('guides.php')); ?>">Tips &amp; guides</a></li>
                 </ul>
             </div>
             <div>
@@ -23,7 +23,7 @@
                 </ul>
             </div>
         </div>
-        <p class="footer-note">&copy; <?php echo date('Y'); ?> iGameRecycled. Legacy Mario World files remain available at repository root.</p>
+        <p class="footer-note">&copy; <?php echo date('Y'); ?> iGameRecycled. Original games. Instant play. Your next high score.</p>
     </footer>
 </div>
 <script src="<?php echo ir_escape(ir_url('js/navigation.js')); ?>"></script>

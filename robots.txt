@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /login.php
+Disallow: /register.php
+Disallow: /logout.php

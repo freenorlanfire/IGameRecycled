@@ -1,35 +1,40 @@
-# iGameRecycled portal
+# iGameRecycled arcade
 
-This folder contains a self-contained arcade portal intended to run at:
+A standalone, mobile-friendly browser arcade with original games, neon/black-chrome branding, individual game instructions, and search-friendly pages.
 
-- `/iGameRecycled/`
+## Run locally
 
-The original Mario World project at repository root remains untouched and available as a legacy project.
+Requires PHP 8+. From the repository directory:
 
-## Deploy
+```sh
+php -S 127.0.0.1:8000
+```
 
-1. Upload the full `iGameRecycled/` directory to your hosting root.
-2. Open `https://your-domain/iGameRecycled/`.
-3. Ensure root legacy directories (`/games`, `/img`, `/audio`) are also present, because game wrappers redirect to the existing real game files there.
+Visit `http://127.0.0.1:8000/`. The public domain is deliberately not hard-coded.
 
-## Asset sources
+## Configure production SEO and trailer
 
-- New brand SVGs are in `iGameRecycled/img/`.
-- Game thumbnails in cards reference existing root assets under `../img/thumbnail-*.svg`.
+Set `IR_SITE_URL` to the canonical public HTTPS origin before publishing (for example `https://games.example.com`, without a path). This enables canonical URLs, absolute social images, structured site URLs, and the generated `sitemap.php`. Submit the sitemap URL in Google Search Console after deployment.
 
-## How game routing works
+The supplied trailer is stored in `video/ir-proximamente-1-3.mp4`; additional MP4/WebM trailers can live in `video/`. The current trailer is used automatically on the homepage. To select a different local file or a public HTTPS media URL, set `IR_HOME_VIDEO_URL` to its path or URL. The player uses a poster and native controls, and does not autoplay.
 
-- Catalog cards point to `iGameRecycled/games/<file>.php`.
-- Each wrapper redirects to the real existing game file under root `/games/<file>.php`.
-- This preserves original standalone game behavior and score endpoint logic.
+## Project map
 
-## Add a new game
+- `index.php`: branded homepage and trailer player.
+- `games.php`, `categories.php`: searchable and filterable catalog.
+- `games/`: original game routes; `arcade-template.php` provides the shared page shell.
+- `partials/config.php`: catalog data, URL helpers, and deployment settings.
+- `partials/game-card.php`: shared catalog card and responsive cover artwork.
+- `js/arcade-minigames.js`: ten original canvas games and their input/state logic.
+- `css/`: shared visual system, game pages, and responsive layouts.
+- `marketing/game-selection-research.md`: selection rationale, source links, and measurement plan.
+- `marketing/cinematic-trailer-brief.md`: trailer shot list and production brief.
+- `robots.txt`, `sitemap.php`: crawler access and a domain-configurable sitemap.
 
-1. Add the real game file under root `games/`.
-2. Add a thumbnail in root `img/`.
-3. Add an entry in `iGameRecycled/partials/config.php` with title, file, thumbnail, category, and tags.
+## New-game selection
 
-## Ads integration
+Ten new games expand the original eight-game catalog with arcade, endless runner, number puzzle, memory, reaction, mines logic, word, color-match, stacking, and mirror puzzle mechanics. Each has an original SVG cover, a standalone game page, responsive keyboard/touch controls, rules, and nearby-game links.
 
-- Placeholder ad blocks are in `partials/ad-slot.php`.
-- `ads.txt` currently contains comments/placeholders only. Replace with real authorized seller data when available.
+## Advertising note
+
+The existing AdSense publisher tag and `ads.txt` seller entry are kept as configured. Game additions or traffic estimates do not guarantee AdSense approval; review Google's originality and user-experience requirements before applying again. Ad blocks remain clearly labeled and do not obscure gameplay.
